@@ -1,0 +1,325 @@
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import { ArrowRight, Battery, Zap, Cpu, Flame, Gauge, Coins, Leaf, Shield, CheckCircle2, Globe2, Send } from "lucide-react";
+
+export default function WattixSite() {
+  const [lang, setLang] = useState<'de' | 'en'>('de');
+
+  const t = (de: string, en: string) => (lang === 'de' ? de : en);
+
+  return (
+    <div className="min-h-screen bg-neutral-50 text-neutral-900">
+      {/* NAV */}
+      <header className="sticky top-0 z-40 backdrop-blur bg-white/70 border-b border-neutral-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+          {/* Brand */}
+          <div className="flex items-center gap-3">
+            {/* Simple default logo */}
+            <div className="h-9 w-9 rounded-2xl bg-emerald-600 grid place-items-center">
+              <svg viewBox="0 0 32 32" className="h-6 w-6 text-white" fill="currentColor" aria-hidden>
+                <circle cx="16" cy="16" r="14" className="opacity-90" />
+                <text x="16" y="21" textAnchor="middle" fontSize="12" fill="#fff" fontFamily="ui-sans-serif,system-ui">WX</text>
+              </svg>
+            </div>
+            <span className="font-semibold tracking-tight">Wattix</span>
+          </div>
+          {/* Nav */}
+          <nav className="hidden md:flex items-center gap-6 text-sm">
+            <a href="#features" className="hover:text-emerald-700">{t('Vorteile','Benefits')}</a>
+            <a href="#roi" className="hover:text-emerald-700">ROI</a>
+            <a href="#how" className="hover:text-emerald-700">{t('So funktioniert’s','How it works')}</a>
+            <a href="#pricing" className="hover:text-emerald-700">{t('Finanzierung','Financing')}</a>
+            <a href="#forms" className="hover:text-emerald-700">{t('Kontakt','Contact')}</a>
+            <a href="#faq" className="hover:text-emerald-700">FAQ</a>
+          </nav>
+          {/* Lang toggle + CTA */}
+          <div className="flex items-center gap-3">
+            <button onClick={()=>setLang(lang==='de'?'en':'de')} className="inline-flex items-center gap-1 rounded-xl border border-neutral-300 px-3 py-1.5 text-sm hover:bg-neutral-100">
+              <Globe2 className="h-4 w-4"/> {lang==='de' ? 'EN' : 'DE'}
+            </button>
+            <a href="#cta" className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 text-white px-4 py-2 text-sm font-medium hover:bg-emerald-700 transition">
+              {t('Angebot anfordern','Get a quote')} <ArrowRight className="h-4 w-4"/>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      {/* HERO */}
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 via-white to-emerald-100" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+          <div className="grid md:grid-cols-2 gap-10 items-center">
+            <motion.div initial={{opacity:0, y:20}} animate={{opacity:1, y:0}} transition={{duration:0.6}}>
+              <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-neutral-900">
+                {t('Solar. Speicher.','Solar. Storage.')} <span className="text-emerald-700">KI‑{t('Wärme','Heat')}</span>.
+                <br/>{t('Alles für Ihr Zuhause.','All for your home.')}
+              </h1>
+              <p className="mt-5 text-lg text-neutral-700 max-w-prose">
+                {t('Wattix verbindet Photovoltaik, Batteriespeicher, einen effizienten Hybrid‑Wechselrichter und eine kompakte KI‑Recheneinheit, deren Abwärme Ihr Haus heizt. Überschüsse verkaufen Sie per VPP/Smart‑Tarif.','Wattix combines rooftop PV, battery storage, a hybrid inverter, and a compact AI compute unit whose waste heat warms your home. Sell surplus via VPP/smart tariff.')}
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a href="#cta" className="rounded-xl bg-emerald-600 text-white px-5 py-3 font-medium hover:bg-emerald-700 inline-flex items-center gap-2">
+                  {t('Jetzt Ersparnis berechnen','Calculate savings')} <ArrowRight className="h-4 w-4"/>
+                </a>
+                <a href="#how" className="rounded-xl border border-neutral-300 px-5 py-3 font-medium text-neutral-800 hover:bg-neutral-100">
+                  {t('Wie funktioniert’s?','How it works')}
+                </a>
+              </div>
+              <div className="mt-6 flex items-center gap-4 text-sm text-neutral-600">
+                <div className="flex items-center gap-2"><Shield className="h-4 w-4 text-emerald-700"/> {t('10‑Jahre Batterie‑Garantie','10‑year battery warranty')}</div>
+                <div className="flex items-center gap-2"><Leaf className="h-4 w-4 text-emerald-700"/> {t('CO₂‑neutraler Betrieb','Low‑carbon operation')}</div>
+              </div>
+            </motion.div>
+            <motion.div initial={{opacity:0, y:20}} animate={{opacity:1, y:0}} transition={{duration:0.6, delay:0.1}}>
+              <div className="aspect-[4/3] rounded-3xl bg-white shadow-xl ring-1 ring-neutral-200 p-4 grid place-items-center">
+                <div className="text-center">
+                  <img src="https://images.unsplash.com/photo-1509395176047-4a66953fd231?q=80&w=1400&auto=format&fit=crop" alt="Rooftop solar" className="rounded-2xl mb-4"/>
+                  <p className="text-sm text-neutral-600">{t('Abbildung ähnlich: Dach‑PV mit Speicher & Smart‑Control','Illustrative: rooftop PV with battery & smart control')}</p>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* FEATURES */}
+      <section id="features" className="py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-semibold tracking-tight mb-8">{t('Warum Wattix?','Why Wattix?')}</h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              {icon: Zap, titleDe: 'Mehr Eigenverbrauch', titleEn: 'Higher self‑consumption', descDe: 'PV + Speicher pushen Ihren Autarkiegrad über 60–70 %.', descEn: 'PV + battery lift self‑consumption above 60–70%.'},
+              {icon: Coins, titleDe: 'Planbare Kosten', titleEn: 'Predictable costs', descDe: '20‑Jahre‑Finanzierung mit niedrigen Monatsraten.', descEn: '20‑year financing with low monthly payments.'},
+              {icon: Cpu, titleDe: 'KI‑Abwärme nutzen', titleEn: 'Use AI waste heat', descDe: 'On‑site‑Rechenleistung, Wärme für Heizung/WW.', descEn: 'On‑site compute; reuse heat for space & water.'},
+              {icon: Battery, titleDe: 'Notstrom & Peak‑Shaving', titleEn: 'Backup & peak‑shaving', descDe: 'Hybrid‑Wechselrichter hält Ihr Zuhause online.', descEn: 'Hybrid inverter keeps your home online.'},
+              {icon: Gauge, titleDe: 'VPP‑Einnahmen', titleEn: 'VPP revenues', descDe: 'Verdienen Sie mit Netz‑Services und Überschussverkauf.', descEn: 'Earn from grid services & export.'},
+              {icon: Flame, titleDe: 'Wärme statt Verschwendung', titleEn: 'Heat, not waste', descDe: 'GPU‑Wärme wird sinnvoll nutzbar gemacht.', descEn: 'GPU heat reused for comfort.'},
+            ].map((f, i) => (
+              <motion.div key={i} initial={{opacity:0, y:10}} whileInView={{opacity:1, y:0}} viewport={{once:true}} transition={{delay:i*0.05}} className="rounded-2xl bg-white p-5 ring-1 ring-neutral-200 shadow-sm">
+                <f.icon className="h-6 w-6 text-emerald-700"/>
+                <h3 className="mt-3 font-medium">{t(f.titleDe, f.titleEn)}</h3>
+                <p className="text-sm text-neutral-700 mt-1">{t(f.descDe, f.descEn)}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ROI */}
+      <section id="roi" className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
+            <div>
+              <h2 className="text-3xl font-semibold tracking-tight">{t('Rechnet sich das in Deutschland?','Does it pencil out in Germany?')}</h2>
+              <p className="mt-4 text-neutral-700">{t('Bei typischer 10 kW‑PV, 13.5 kWh‑Speicher und smartem Tarif sinken Stromkosten spürbar. Zusatzerlöse: VPP‑Services, Überschussverkauf, optionale öffentliche EV‑Ladepunkte und (optional) Einnahmen aus KI‑Rechenleistung. Ersatz‑ und Degradations‑Effekte sind berücksichtigt.','With a typical 10 kW PV, 13.5 kWh battery and smart tariff, bills drop materially. Add VPP revenues, export sales, optional public EV charging and (optional) AI compute heat. Replacements & degradation are accounted for.')}</p>
+              <ul className="mt-5 space-y-2 text-sm">
+                {[
+                  t('20‑Jahre CAPEX verteilt – minimale Monatsbelastung','20‑year CAPEX spread – minimal monthly burden'),
+                  t('Einspeisevergütung & VPP‑Vergütung','Feed‑in & VPP revenues'),
+                  t('Wärme aus KI‑Abwärme (Heizung/WW)','Heat from AI waste heat (space/ DHW)'),
+                  t('Option: Öffentliche Wallbox mit Abrechnung','Option: public wallbox with billing')
+                ].map((li,i)=> (
+                  <li key={i} className="flex items-start gap-2"><CheckCircle2 className="h-4 w-4 mt-1 text-emerald-700"/> {li}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-3xl bg-white shadow-xl ring-1 ring-neutral-200 p-6">
+              <h3 className="font-medium">{t('Beispielrechnung (DE)','Illustrative (DE)')}</h3>
+              <div className="mt-4 grid grid-cols-2 gap-4 text-sm">
+                <div className="p-4 rounded-xl bg-emerald-50"><div className="text-neutral-600">{t('Monatsrate','Monthly')}</div><div className="text-xl font-semibold">{t('ab 141 €','from €141')}</div></div>
+                <div className="p-4 rounded-xl bg-emerald-50"><div className="text-neutral-600">{t('Autarkiegrad','Self‑cons.')}</div><div className="text-xl font-semibold">60–70 %</div></div>
+                <div className="p-4 rounded-xl bg-emerald-50"><div className="text-neutral-600">{t('Einspeisung','Feed‑in')}</div><div className="text-xl font-semibold">~0,10 €/kWh</div></div>
+                <div className="p-4 rounded-xl bg-emerald-50"><div className="text-neutral-600">VPP</div><div className="text-xl font-semibold">{t('bis zu 300 €/Jahr','up to €300/yr')}</div></div>
+              </div>
+              <p className="mt-3 text-xs text-neutral-500">{t('* Richtwerte. Konkrete Angebote variieren nach Dach, Netzgebiet, Tarif & Förderung.','* Guide values. Actual offers vary by roof, grid area, tariff & incentives.')}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* HOW IT WORKS */}
+      <section id="how" className="py-20 bg-neutral-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-semibold tracking-tight mb-8">{t('So funktioniert’s','How it works')}</h2>
+          <div className="grid md:grid-cols-4 gap-6">
+            {[
+              {step: '1', de: 'Analyse & Planung', en: 'Analysis & design', descDe: 'Dach, Lastprofil & Netzanschluss.', descEn: 'Roof, load profile & grid.'},
+              {step: '2', de: 'Installation', en: 'Installation', descDe: 'PV, Speicher, Hybrid‑WR, Wärme‑Interface & App.', descEn: 'PV, battery, hybrid inverter, heat interface & app.'},
+              {step: '3', de: 'Inbetriebnahme', en: 'Commissioning', descDe: 'Optimierung Eigenverbrauch & VPP.', descEn: 'Optimise self‑consumption & VPP.'},
+              {step: '4', de: 'Betrieb & Service', en: 'Operations & service', descDe: 'Monitoring, Wartung & Upgrades.', descEn: 'Monitoring, O&M & upgrades.'},
+            ].map((s,i)=> (
+              <div key={i} className="rounded-2xl bg-white p-6 ring-1 ring-neutral-200 shadow-sm">
+                <div className="h-9 w-9 rounded-xl bg-emerald-600 text-white font-semibold grid place-items-center">{s.step}</div>
+                <h3 className="mt-3 font-medium">{t(s.de, s.en)}</h3>
+                <p className="text-sm text-neutral-700 mt-1">{t(s.descDe, s.descEn)}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PRICING / FINANCING */}
+      <section id="pricing" className="py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-10 items-start">
+            <div>
+              <h2 className="text-3xl font-semibold tracking-tight">{t('Finanzierung & Förderung','Financing & incentives')}</h2>
+              <p className="mt-4 text-neutral-700">{t('Wir kombinieren Förderungen (z. B. KfW) mit einer attraktiven 20‑Jahre‑Finanzierung. Ziel: minimale Monatsbelastung – die Anlage trägt sich aus Einsparungen und Zusatzerlösen.','We combine incentives (e.g., KfW) with attractive 20‑year financing. Goal: minimal monthly burden – the system pays itself from savings + revenues.')}</p>
+              <ul className="mt-5 space-y-2 text-sm">
+                <li className="flex items-start gap-2"><CheckCircle2 className="h-4 w-4 mt-1 text-emerald-700"/> {t('0‑%‑Anzahlung möglich','0% down possible')}</li>
+                <li className="flex items-start gap-2"><CheckCircle2 className="h-4 w-4 mt-1 text-emerald-700"/> {t('Flexible Laufzeit bis 20 Jahre','Flexible term up to 20 years')}</li>
+                <li className="flex items-start gap-2"><CheckCircle2 className="h-4 w-4 mt-1 text-emerald-700"/> {t('Fördermittel‑Check & Antragservice','Incentive check & application service')}</li>
+              </ul>
+            </div>
+            <div className="rounded-3xl bg-white shadow-xl ring-1 ring-neutral-200 p-6">
+              <h3 className="font-medium">{t('Was ist enthalten?','What’s included?')}</h3>
+              <div className="mt-4 grid grid-cols-2 gap-4 text-sm">
+                {[
+                  t('Rooftop‑PV (ca. 10 kW)','Rooftop PV (~10 kW)'),
+                  t('Batteriespeicher (10–14 kWh)','Battery (10–14 kWh)'),
+                  t('Hybrid‑Wechselrichter','Hybrid inverter'),
+                  t('Wärmetauscher/Interface','Heat exchanger/interface'),
+                  t('VPP‑Anbindung & App','VPP connection & app'),
+                  t('Optionale Wallbox(en)','Optional wallbox(es)'),
+                ].map((item, i)=> (
+                  <div key={i} className="flex items-start gap-2"><CheckCircle2 className="h-4 w-4 mt-1 text-emerald-700"/> {item}</div>
+                ))}
+              </div>
+              <a href="#cta" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-emerald-600 text-white px-5 py-3 font-medium hover:bg-emerald-700">
+                {t('Unverbindliches Angebot','Request quote')} <ArrowRight className="h-4 w-4"/>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* LEAD FORMS */}
+      <section id="forms" className="py-20 bg-neutral-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-semibold tracking-tight mb-6">{t('Kontakt & Leads','Contact & Leads')}</h2>
+          <p className="text-neutral-700 mb-6">{t('Wählen Sie den passenden Bereich. Alle Formulare sind Pipedrive‑ready (Endpoint später setzen).','Choose the right track. All forms are Pipedrive‑ready (set endpoint later).')}</p>
+          <div className="grid md:grid-cols-2 gap-6">
+            {/* Customers */}
+            <form onSubmit={(e)=>e.preventDefault()} className="bg-white rounded-2xl p-6 ring-1 ring-neutral-200 shadow-sm">
+              <div className="text-lg font-medium mb-2">{t('Kunden‑Anfrage','Customer Inquiry')}</div>
+              <input required placeholder={t('Name','Name')} className="w-full px-4 py-3 rounded-xl bg-neutral-100 mb-2"/>
+              <input required type="email" placeholder="Email" className="w-full px-4 py-3 rounded-xl bg-neutral-100 mb-2"/>
+              <input placeholder={t('PLZ / Stadt','ZIP / City')} className="w-full px-4 py-3 rounded-xl bg-neutral-100 mb-2"/>
+              <input placeholder={t('Jahresverbrauch (kWh)','Annual usage (kWh)')} className="w-full px-4 py-3 rounded-xl bg-neutral-100 mb-2"/>
+              <div className="flex items-center gap-3 text-sm mb-3">
+                <label className="inline-flex items-center gap-2"><input type="checkbox"/> EV</label>
+                <label className="inline-flex items-center gap-2"><input type="checkbox"/> {t('KI‑Wärme','AI heat')}</label>
+                <label className="inline-flex items-center gap-2"><input type="checkbox"/> VPP</label>
+              </div>
+              <button className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 text-white px-5 py-3 font-medium hover:bg-emerald-700">
+                <Send className="h-4 w-4"/> {t('Absenden','Submit')}
+              </button>
+              <p className="text-xs text-neutral-500 mt-2">{t('Pipedrive‑Integration: POST → /v1/leads (API‑Token später setzen).','Pipedrive integration: POST → /v1/leads (set API token later).')}</p>
+            </form>
+            {/* Investors */}
+            <form onSubmit={(e)=>e.preventDefault()} className="bg-white rounded-2xl p-6 ring-1 ring-neutral-200 shadow-sm">
+              <div className="text-lg font-medium mb-2">{t('Investor‑Kontakt','Investor Contact')}</div>
+              <input required placeholder={t('Name / Fonds','Name / Fund')} className="w-full px-4 py-3 rounded-xl bg-neutral-100 mb-2"/>
+              <input required type="email" placeholder="Email" className="w-full px-4 py-3 rounded-xl bg-neutral-100 mb-2"/>
+              <input placeholder={t('Ticketgröße (€)','Ticket size (€)')} className="w-full px-4 py-3 rounded-xl bg-neutral-100 mb-2"/>
+              <textarea placeholder={t('Nachricht','Message')} className="w-full px-4 py-3 rounded-xl bg-neutral-100 mb-3" rows={3}/>
+              <button className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 text-white px-5 py-3 font-medium hover:bg-emerald-700">
+                <Send className="h-4 w-4"/> {t('Absenden','Submit')}
+              </button>
+              <p className="text-xs text-neutral-500 mt-2">{t('Pipedrive Deal/Lead‑Route: später definieren.','Pipedrive deal/lead route: set later.')}</p>
+            </form>
+            {/* Advisors */}
+            <form onSubmit={(e)=>e.preventDefault()} className="bg-white rounded-2xl p-6 ring-1 ring-neutral-200 shadow-sm">
+              <div className="text-lg font-medium mb-2">{t('Advisor / Partner','Advisor / Partner')}</div>
+              <input required placeholder={t('Firma','Company')} className="w-full px-4 py-3 rounded-xl bg-neutral-100 mb-2"/>
+              <input required type="email" placeholder="Email" className="w-full px-4 py-3 rounded-xl bg-neutral-100 mb-2"/>
+              <input placeholder={t('Webseite','Website')} className="w-full px-4 py-3 rounded-xl bg-neutral-100 mb-2"/>
+              <textarea placeholder={t('Mehr Infos','More info')} className="w-full px-4 py-3 rounded-xl bg-neutral-100 mb-3" rows={3}/>
+              <button className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 text-white px-5 py-3 font-medium hover:bg-emerald-700">
+                <Send className="h-4 w-4"/> {t('Absenden','Submit')}
+              </button>
+            </form>
+            {/* Feedback (Customers) */}
+            <form onSubmit={(e)=>e.preventDefault()} className="bg-white rounded-2xl p-6 ring-1 ring-neutral-200 shadow-sm">
+              <div className="text-lg font-medium mb-2">{t('Kunden‑Feedback','Customer Feedback')}</div>
+              <input required placeholder={t('Name','Name')} className="w-full px-4 py-3 rounded-xl bg-neutral-100 mb-2"/>
+              <input required type="email" placeholder="Email" className="w-full px-4 py-3 rounded-xl bg-neutral-100 mb-2"/>
+              <textarea placeholder={t('Ihr Feedback','Your feedback')} className="w-full px-4 py-3 rounded-xl bg-neutral-100 mb-3" rows={4}/>
+              <button className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 text-white px-5 py-3 font-medium hover:bg-emerald-700">
+                <Send className="h-4 w-4"/> {t('Absenden','Submit')}
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section id="cta" className="py-20 bg-emerald-600 text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <h2 className="text-3xl font-semibold tracking-tight">{t('Individuelles Angebot in 48 Stunden','Personalized quote in 48 hours')}</h2>
+            <p className="mt-3 text-emerald-50">{t('Teilen Sie Dachfläche, PLZ, Jahresverbrauch und ob Sie EV‑Laden oder KI‑Heizwärme nutzen möchten.','Tell us your roof size, ZIP, annual usage, and whether you want EV charging or AI heat reuse.')}</p>
+          </div>
+          <form onSubmit={(e)=>e.preventDefault()} className="bg-white/10 backdrop-blur p-6 rounded-2xl grid grid-cols-1 gap-3">
+            <input placeholder={t('Name','Name')} className="px-4 py-3 rounded-xl bg-white text-neutral-900 placeholder-neutral-500"/>
+            <input placeholder="E‑Mail" className="px-4 py-3 rounded-xl bg-white text-neutral-900 placeholder-neutral-500"/>
+            <input placeholder={t('PLZ / Stadt','ZIP / City')} className="px-4 py-3 rounded-xl bg-white text-neutral-900 placeholder-neutral-500"/>
+            <input placeholder={t('Jahresverbrauch (kWh)','Annual usage (kWh)')} className="px-4 py-3 rounded-xl bg-white text-neutral-900 placeholder-neutral-500"/>
+            <div className="flex items-center gap-3 text-sm">
+              <label className="inline-flex items-center gap-2"><input type="checkbox"/> EV</label>
+              <label className="inline-flex items-center gap-2"><input type="checkbox"/> {t('KI‑Wärme','AI heat')}</label>
+              <label className="inline-flex items-center gap-2"><input type="checkbox"/> VPP</label>
+            </div>
+            <button className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-black text-white px-5 py-3 font-medium hover:bg-neutral-800">
+              {t('Angebot anfordern','Request quote')} <ArrowRight className="h-4 w-4"/>
+            </button>
+            <p className="text-xs text-emerald-50">{t('Mit Klick stimmen Sie unserer Datenschutzerklärung zu.','By clicking you agree to our privacy policy.')}</p>
+          </form>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="py-20">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-semibold tracking-tight mb-8">FAQ</h2>
+          <div className="divide-y divide-neutral-200 rounded-2xl bg-white ring-1 ring-neutral-200">
+            {[
+              {qDe:'Brauche ich eine Genehmigung?', qEn:'Do I need a permit?', aDe:'In der Regel nicht – Anmeldung beim Netzbetreiber genügt. Wir übernehmen das.', aEn:'Typically no – grid operator registration is enough. We handle it.'},
+              {qDe:'Wie laut ist die KI‑Einheit?', qEn:'How loud is the AI unit?', aDe:'Das Rack steht meist im Keller/Technikraum. Wasser‑/Schalldämmung reduziert Geräusche.', aEn:'Usually in a utility room. Water‑cooling and damping reduce noise.'},
+              {qDe:'Was ist, wenn die Sonne nicht scheint?', qEn:'What if the sun isn’t shining?', aDe:'Der Speicher puffert, smartes Laden/Entladen optimiert. Bei Bedarf Netzbezug.', aEn:'Battery buffers; smart charge/discharge optimises. Grid as needed.'},
+              {qDe:'Welche Förderungen gibt es?', qEn:'What incentives exist?', aDe:'Wir prüfen KfW & kommunale Programme und rechnen sie ein.', aEn:'We check KfW & local programmes and include them.'},
+            ].map((item,i)=> (
+              <details key={i} className="p-5">
+                <summary className="font-medium cursor-pointer">{t(item.qDe,item.qEn)}</summary>
+                <p className="text-sm text-neutral-700 mt-2">{t(item.aDe,item.aEn)}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="py-12 border-t border-neutral-200 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-6 text-sm">
+          <div>
+            <div className="flex items-center gap-2">
+              <div className="h-8 w-8 rounded-xl bg-emerald-600 text-white grid place-items-center font-bold">WX</div>
+              <span className="font-semibold">Wattix</span>
+            </div>
+            <p className="mt-3 text-neutral-600">{t('Die smarte Haus‑Energieplattform für Solar, Speicher, KI‑Wärme und Netz‑Services.','Smart home energy platform for solar, storage, AI heat and grid services.')}</p>
+          </div>
+          <div>
+            <div className="font-medium mb-2">{t('Kontakt','Contact')}</div>
+            <p className="text-neutral-600">contact@wattix.energy<br/>+49 (0)30 123 456 78</p>
+          </div>
+          <div>
+            <div className="font-medium mb-2">{t('Rechtliches','Legal')}</div>
+            <a href="#" className="block text-neutral-600 hover:text-neutral-900">Impressum</a>
+            <a href="#" className="block text-neutral-600 hover:text-neutral-900">{t('Datenschutzerklärung','Privacy Policy')}</a>
+          </div>
+        </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 text-xs text-neutral-500">© {new Date().getFullYear()} Wattix. {t('Alle Rechte vorbehalten.','All rights reserved.')}</div>
+      </footer>
+    </div>
+  );
+}
